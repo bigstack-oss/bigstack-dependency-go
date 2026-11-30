@@ -140,7 +140,7 @@ type Registries struct {
 
 type Registry struct {
 	AuthConfigSecretName string `json:"authConfigSecretName"`
-	CaBundle             string `json:"caBundle"`
+	CaBundle             string `json:"caBundle,omitempty"`
 	InsecureSkipVerify   bool   `json:"insecureSkipVerify"`
 }
 
