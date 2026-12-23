@@ -21,7 +21,7 @@ jobs:
       - name: Setup mockery
         uses: brokeyourbike/go-mockery-action@v0
         with:
-          mockery-version: '3.7.1'
+          mockery-version: '3.9.2'
 
       - name: Generate mock
         run: mockery
