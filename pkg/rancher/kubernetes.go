@@ -65,7 +65,8 @@ type DataDirectories struct {
 }
 
 type ChartValues struct {
-	Rke2Cilium `json:"rke2-cilium"`
+	Rke2Cilium   `json:"rke2-cilium"`
+	*Rke2Traefik `json:"rke2-traefik,omitempty"`
 }
 
 type Rke2Cilium struct {
@@ -79,6 +80,32 @@ type Cilium struct {
 
 type Ipv6 struct {
 	Enabled bool `json:"enabled"`
+}
+
+// Rke2Traefik holds values for RKE2's Traefik chart, the ingress controller of new clusters
+// from RKE2 v1.36. Leave it nil on a cluster that runs ingress-nginx.
+type Rke2Traefik struct {
+	Providers TraefikProviders `json:"providers"`
+	// ExtraObjects are manifests the chart applies along with its own
+	ExtraObjects []any `json:"extraObjects,omitempty"`
+}
+
+type TraefikProviders struct {
+	KubernetesIngress      TraefikKubernetesIngress      `json:"kubernetesIngress"`
+	KubernetesIngressNginx TraefikKubernetesIngressNginx `json:"kubernetesIngressNGINX"`
+}
+
+// TraefikKubernetesIngress is Traefik's provider for plain Ingress resources.
+type TraefikKubernetesIngress struct {
+	// IngressClass limits the provider to one class; empty also takes ingresses without a class
+	IngressClass string `json:"ingressClass,omitempty"`
+}
+
+// TraefikKubernetesIngressNginx is Traefik's provider for Ingress resources written for
+// ingress-nginx, annotations included.
+type TraefikKubernetesIngressNginx struct {
+	Enabled                  bool `json:"enabled"`
+	WatchIngressWithoutClass bool `json:"watchIngressWithoutClass"`
 }
 
 type UpgradeStrategy struct {
